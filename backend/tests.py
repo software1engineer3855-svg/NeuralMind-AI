@@ -36,6 +36,15 @@ response = model.generate("Hello", max_tokens=10)
 test("Generation works", response is not None)
 test("Response is string", isinstance(response, str))
 
+# Test 3b: Seed-trained response
+seed_response = model.generate("What is cybersecurity?")
+test("Seed response loaded", seed_response is not None)
+test("Seed response matches expected", seed_response.startswith("Cybersecurity is the practice"))
+
+test("ChromaDB enabled", getattr(model, 'chroma_enabled', False) is True)
+chroma_response = model._query_chroma_response("What is cybersecurity?")
+test("ChromaDB query returns seed response", chroma_response is not None)
+
 # Test 4: Learning
 result = model.learn("What is AI?", "AI is artificial intelligence", 0.9)
 test("Learning returns True", result == True)

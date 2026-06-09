@@ -42,7 +42,8 @@ def health():
         'status': 'healthy',
         'version': model.model_version,
         'uptime_seconds': uptime,
-        'stored_interactions': len(model.interactions)
+        'stored_interactions': len(model.interactions),
+        'chroma_enabled': getattr(model, 'chroma_enabled', False)
     })
 
 
@@ -172,6 +173,20 @@ def load_model():
             return jsonify({'error': 'Model file not found'}), 404
         model.load_model(MODEL_PATH)
         return jsonify({'success': True, 'message': 'Model loaded from disk'})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/import-seeds', methods=['POST'])
+def import_seed_data():
+    try:
+        model._load_seed_data()
+        imported = model._import_seed_data_to_chroma() if getattr(model, 'chroma_enabled', False) else 0
+        return jsonify({
+            'success': True,
+            'message': 'Seed data loaded and imported to ChromaDB',
+            'imported_count': imported
+        })
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 

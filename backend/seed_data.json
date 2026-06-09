@@ -1,0 +1,42 @@
+[
+  {
+    "prompt": "What is cybersecurity?",
+    "response": "Cybersecurity is the practice of protecting systems, networks, and data from digital attacks. It includes prevention, detection, response, and recovery across endpoints, cloud, and infrastructure."
+  },
+  {
+    "prompt": "How do I detect phishing attacks?",
+    "response": "Detect phishing by validating sender addresses, checking message authenticity, avoiding suspicious attachments or links, and using email filtering with threat intelligence. Train users to report suspicious requests."
+  },
+  {
+    "prompt": "What are the key phases of incident response?",
+    "response": "Incident response includes preparation, detection and analysis, containment, eradication, recovery, and post-incident lessons learned. Each phase should be documented and rehearsed regularly."
+  },
+  {
+    "prompt": "Explain zero trust security.",
+    "response": "Zero trust assumes every user and device is untrusted until verified. It applies least-privilege access, continuous authentication, microsegmentation, and strong identity controls to minimize risk."
+  },
+  {
+    "prompt": "How does a firewall protect a network?",
+    "response": "A firewall filters traffic based on rules to block unauthorized access and allow only approved connections. It protects the perimeter while enabling secure services and inspecting packets for threats."
+  },
+  {
+    "prompt": "What is ransomware and how do I respond?",
+    "response": "Ransomware encrypts files and demands payment. Respond by isolating affected systems, restoring from clean backups, notifying stakeholders, and improving detection and segmentation."
+  },
+  {
+    "prompt": "How do I secure API endpoints?",
+    "response": "Secure API endpoints with authentication, authorization, rate limiting, input validation, TLS encryption, and logging. Monitor access patterns and enforce strong API key or token management."
+  },
+  {
+    "prompt": "What is threat intelligence?",
+    "response": "Threat intelligence is actionable information about threats, attackers, and vulnerabilities. It helps security teams anticipate attacks, prioritize defenses, and respond faster."
+  },
+  {
+    "prompt": "How do I protect sensitive data?",
+    "response": "Protect sensitive data with encryption at rest and in transit, access controls, monitoring, data classification, and secure lifecycle management."
+  },
+  {
+    "prompt": "What are secure coding best practices?",
+    "response": "Secure coding best practices include input validation, output encoding, using safe libraries, avoiding hard-coded secrets, applying least privilege, and reviewing code for vulnerabilities."
+  }
+]
