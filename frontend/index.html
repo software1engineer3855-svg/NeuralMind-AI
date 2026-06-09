@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuralMind AI Cybersecurity Command Center</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ui-shell">
+    <header class="topbar">
+      <div>
+        <span class="brand">NeuralMind AI</span>
+        <span class="tagline">Cybersecurity Command Center</span>
+      </div>
+      <div class="top-actions">
+        <button id="refreshButton" class="btn btn-secondary">Refresh Status</button>
+        <button id="saveButton" class="btn btn-primary">Save Model</button>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <section class="panel panel-hero">
+        <div class="section-header">
+          <h1>Secure Intelligence Console</h1>
+          <p>Engage the AI with threat-aware prompts, review live analytics, and supervise model learning.</p>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <span class="status-label">API Status</span>
+            <strong id="healthStatus">Loading...</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-label">Model Version</span>
+            <strong id="modelVersion">—</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-label">Interactions</span>
+            <strong id="interactionCount">0</strong>
+          </div>
+          <div class="status-card">
+            <span class="status-label">Average Feedback</span>
+            <strong id="averageFeedback">0.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-chat">
+        <div class="panel-title">Secure Chat Interface</div>
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="promptInput" placeholder="Type a cybersecurity prompt or ask for threat guidance..."></textarea>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send</button>
+            <div class="feedback-buttons">
+              <button type="button" id="thumbUp" class="btn btn-success">👍 Good</button>
+              <button type="button" id="thumbDown" class="btn btn-danger">👎 Improve</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel-analytics">
+        <div class="panel-title">Threat Analytics</div>
+        <div class="analytics-block">
+          <div class="metric">
+            <span>Threat Pulse</span>
+            <div class="bar-container"><div id="threatPulse" class="bar"></div></div>
+          </div>
+          <div class="metric">
+            <span>Learning Confidence</span>
+            <div class="bar-container"><div id="learningConfidence" class="bar bar-accent"></div></div>
+          </div>
+          <div class="metric">
+            <span>Model Token Usage</span>
+            <div class="bar-container"><div id="tokenUsage" class="bar bar-accent"></div></div>
+          </div>
+        </div>
+        <div class="log-panel">
+          <div class="log-head">Recent Activity</div>
+          <div id="activityList" class="activity-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <span>Local backend: <strong>http://localhost:5000</strong></span>
+      <span>Secure UI: <strong>Cybersecurity-ready</strong></span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
